@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大湖鮮萃 | AI 智能草莓電商</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; scroll-behavior: smooth; }
+        .strawberry-gradient { background: linear-gradient(135deg, #ff4e50 0%, #f9d423 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .growth-progress { transition: width 2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 導航列 -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="strawberry" class="text-red-500 w-8 h-8"></i>
+                    <span class="text-2xl font-bold text-red-600">大湖鮮萃</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#dashboard" class="hover:text-red-500 transition">生長監測</a>
+                    <a href="#shop" class="hover:text-red-500 transition">現採商城</a>
+                    <a href="#ai-service" class="hover:text-red-500 transition">AI 諮詢</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 hover:bg-gray-100 rounded-full">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        <span class="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄區塊 -->
+    <header class="relative h-[60vh] flex items-center justify-center text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1464960350423-9e511631995c?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover brightness-50" alt="大湖草莓園">
+        </div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">大湖直送，AI 把關</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">從產地到餐桌，每一顆草莓的生長都在您的掌握之中</p>
+            <div class="flex gap-4 justify-center">
+                <a href="#shop" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full font-bold transition transform hover:scale-105">立即訂購</a>
+                <a href="#ai-service" class="bg-white text-red-600 hover:bg-gray-100 px-8 py-3 rounded-full font-bold transition transform hover:scale-105">AI 專家諮詢</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 生長監測儀表板 (AI 轉型核心) -->
+    <section id="dashboard" class="py-16 max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+            <div>
+                <h2 class="text-3xl font-bold flex items-center gap-2">
+                    <i data-lucide="activity" class="text-green-500"></i>
+                    大湖產地即時數據 (AI 監測)
+                </h2>
+                <p class="text-gray-500 mt-2">目前的生長環境與預估採收進度</p>
+            </div>
+            <div class="bg-green-100 text-green-700 px-4 py-1 rounded-full text-sm font-medium animate-pulse">
+                ● 實況連線中：大湖鄉靜湖村
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 環境數據 -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-3 bg-blue-50 rounded-2xl text-blue-500">
+                        <i data-lucide="cloud-sun" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-xs text-gray-400">數據更新：2分鐘前</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">目前氣溫</span>
+                        <span class="font-bold">18.5 °C</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">土壤濕度</span>
+                        <span class="font-bold">62%</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">日照時數</span>
+                        <span class="font-bold">5.2 hr/day</span>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-blue-600 bg-blue-50 p-2 rounded-lg">AI 解析：低溫有利於花青素累積，本週果實將更為鮮紅。</p>
+            </div>
+
+            <!-- 生長進度 -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 md:col-span-2">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-bold text-lg">「香水草莓」生長進度</h3>
+                    <span class="text-red-500 font-bold">85% 成熟</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-8 mb-6 overflow-hidden">
+                    <div class="bg-red-500 h-full w-[85%] relative growth-progress">
+                        <div class="absolute inset-0 bg-white/20 animate-shimmer"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-4 text-center text-xs text-gray-400">
+                    <div>定植</div>
+                    <div>開花</div>
+                    <div class="text-red-500 font-bold">轉紅期</div>
+                    <div>採收</div>
+                </div>
+                <div class="mt-6 flex items-center gap-4 bg-gray-50 p-4 rounded-2xl">
+                    <i data-lucide="calendar" class="text-gray-400"></i>
+                    <div>
+                        <p class="text-sm font-bold">預計最佳採收日</p>
+                        <p class="text-xs text-gray-500">2024年12月15日 - 12月20日</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI 諮詢服務 (A 諮詢) -->
+    <section id="ai-service" class="py-16 bg-red-50">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-bold mb-6">AI 智能諮詢服務 <span class="text-red-500">A-Consultant</span></h2>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    不確定要選哪種品種？或是想知道草莓如何搭配食材？我們的 AI 顧問整合了大湖農友的多年經驗與營養學數據，為您提供即時建議。
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
+                            <i data-lucide="brain" class="text-red-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">品種適配分析</h4>
+                            <p class="text-sm text-gray-500">根據口感偏好、送禮場合自動推薦。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
+                            <i data-lucide="chef-hat" class="text-red-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">料理應用建議</h4>
+                            <p class="text-sm text-gray-500">甜點製作或沙拉搭配的最佳方案。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模擬聊天界面 -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-red-100">
+                <div class="bg-red-600 p-4 text-white flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <i data-lucide="bot"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">大湖 AI 小助手</p>
+                        <p class="text-[10px] opacity-80">在線服務中</p>
+                    </div>
+                </div>
+                <div class="h-80 p-4 overflow-y-auto space-y-4" id="chat-box">
+                    <div class="flex justify-start">
+                        <div class="bg-gray-100 p-3 rounded-2xl rounded-tl-none max-w-[80%] text-sm">
+                            您好！我是您的草莓顧問。請問您今天是要送禮還是自用呢？我可以為您分析目前的生長品質。
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-gray-100 flex gap-2">
+                    <input type="text" id="chat-input" placeholder="請輸入您的問題..." class="flex-1 bg-gray-50 border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                    <button onclick="sendMessage()" class="bg-red-600 text-white p-2 rounded-xl hover:bg-red-700 transition">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 商品商城 -->
+    <section id="shop" class="py-16 max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-8">本週現採直送</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- 商品卡片 -->
+            <div class="group bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition">
+                <div class="relative h-64 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1518635017498-87f514b751ba?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="香水草莓">
+                    <div class="absolute top-4 left-4 bg-red-600 text-white text-xs px-2 py-1 rounded">熱銷第一</div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg">頂級香水草莓 (1台斤)</h3>
+                        <span class="text-red-600 font-bold">$580</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4">口感紮實，香氣濃郁，大湖農民契作首選。</p>
+                    <button class="w-full py-2 bg-gray-900 text-white rounded-xl font-medium hover:bg-red-600 transition">加入購物車</button>
+                </div>
+            </div>
+
+            <div class="group bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition">
+                <div class="relative h-64 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="美姬草莓">
+                    <div class="absolute top-4 left-4 bg-purple-600 text-white text-xs px-2 py-1 rounded">新品上市</div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg">美姬草莓精裝盒 (2盒)</h3>
+                        <span class="text-red-600 font-bold">$920</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4">果肉細緻如絲，甜度高達13度以上。</p>
+                    <button class="w-full py-2 bg-gray-900 text-white rounded-xl font-medium hover:bg-red-600 transition">加入購物車</button>
+                </div>
+            </div>
+
+            <!-- 其他商品... -->
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-2 text-white mb-4">
+                    <i data-lucide="strawberry" class="text-red-500"></i>
+                    <span class="text-xl font-bold">大湖鮮萃</span>
+                </div>
+                <p class="text-sm">將 AI 科技帶入傳統草莓產業，為每一位消費者守護產地的新鮮。</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">產地資訊</h4>
+                <ul class="text-sm space-y-2">
+                    <li>苗栗縣大湖鄉靜湖村 XXX 號</li>
+                    <li>合作農友專線：(037) 123-456</li>
+                    <li>產季開放時間：每年11月 - 4月</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">訂閱產地週報</h4>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="您的 Email" class="bg-gray-800 border-none rounded-lg px-4 py-2 text-sm w-full outline-none focus:ring-1 focus:ring-red-500">
+                    <button class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-700">訂閱</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 border-t border-gray-800 mt-8 pt-8 text-center text-xs">
+            © 2024 大湖鮮萃 Dahu Strawberry EC. Power by AI Transformation Services.
+        </div>
+    </footer>
+
+    <script>
+        // 初始化圖示
+        lucide.createIcons();
+
+        // 模擬聊天功能
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const chatBox = document.getElementById('chat-box');
+            const text = input.value.trim();
+
+            if (text === "") return;
+
+            // 用戶訊息
+            const userMsg = document.createElement('div');
+            userMsg.className = "flex justify-end";
+            userMsg.innerHTML = `<div class="bg-red-500 text-white p-3 rounded-2xl rounded-tr-none max-w-[80%] text-sm">${text}</div>`;
+            chatBox.appendChild(userMsg);
+
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // AI 回應
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = "flex justify-start";
+                let reply = "根據目前的數據，大湖的草莓正是最甜的時候。如果您是要送禮，我推薦『美姬草莓』，因為它的外型最為飽滿。";
+                
+                if (text.includes("送禮")) {
+                    reply = "送禮的話，建議選擇我們的『特級禮盒』，我們 AI 篩選系統會挑選對稱度 95% 以上的果實。";
+                } else if (text.includes("保存")) {
+                    reply = "草莓非常怕水，建議吃之前再清洗，未吃完請在 4°C 下冷藏，可保存約 3-5 天。";
+                }
+
+                aiMsg.innerHTML = `<div class="bg-gray-100 p-3 rounded-2xl rounded-tl-none max-w-[80%] text-sm">${reply}</div>`;
+                chatBox.appendChild(aiMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 800);
+        }
+
+        // 監聽 Enter 鍵
+        document.getElementById('chat-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
